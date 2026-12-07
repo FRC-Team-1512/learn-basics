@@ -5,10 +5,9 @@
 package first.robot;
 
 import org.wpilib.command2.Command;
+import org.wpilib.command2.Commands;
 import org.wpilib.command2.button.CommandGamepad;
-import org.wpilib.command2.button.Trigger;
 import first.robot.Constants.OperatorConstants;
-import first.robot.commands.Autos;
 import first.robot.subsystems.TestSubsystem;
 
 /**
@@ -30,15 +29,16 @@ public class RobotContainer {
     configureBindings();
   }
 
-  /**
-   * Use this method to define your trigger->command mappings. Triggers can be created via the
-   * {@link Trigger#Trigger(java.util.function.BooleanSupplier)} constructor with an arbitrary
-   * predicate, or via the named factories in {@link org.wpilib.command2.button.CommandGenericHID}'s
-   * subclasses for {@link CommandGamepad Gamepad} gamepads or {@link
-   * org.wpilib.command2.button.CommandJoystick Flight joysticks}.
-   */
+
+  // Touch here and only here! Touching other lines could potentially ruin the code.
   private void configureBindings() {
-    driverController.dpadLeft().whileTrue(testSubsystem.runClockwise());
+
+    driverController.dpadUp().onTrue(testSubsystem.goToZero());
+    driverController.dpadLeft().onTrue(testSubsystem.goToOne());
+    driverController.dpadDown().onTrue(testSubsystem.goToTwo());
+
+    // write code that goes to three. Maybe swap the other three to the generalized method if you can.
+  
   }
 
   /**
@@ -48,6 +48,6 @@ public class RobotContainer {
    */
   public Command getAutonomousCommand() {
     // An example command will be run in autonomous
-    return Autos.exampleAuto(testSubsystem);
+    return Commands.none();
   }
 }
