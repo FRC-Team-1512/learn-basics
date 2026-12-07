@@ -25,7 +25,7 @@ public class TestSubsystem extends SubsystemBase {
     private PositionVoltage request = new PositionVoltage(0.0);
 
     // Task 2: try explaining why this variable is declared here. Comment it on the right.
-    double setpointPosition = 0.0;
+    private double setpointPosition = 0.0;
 
     public TestSubsystem() {
         configureMotors();
@@ -50,7 +50,7 @@ public class TestSubsystem extends SubsystemBase {
 
         // Task 1: try uncommenting below to see actually set the PIDs.
 
-        // configuration.Slot0.kP = 0.5;
+        // configuration.Slot0.kP = 3.0;
         // configuration.Slot0.kI = 0.0;
         // configuration.Slot0.kD = 0.05;
 
