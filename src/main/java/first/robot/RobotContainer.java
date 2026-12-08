@@ -35,6 +35,7 @@ public class RobotContainer {
 
     driverController.dpadUp().onTrue(testSubsystem.goToZero());
     driverController.dpadLeft().onTrue(testSubsystem.goToOne());
+    driverController.dpadRight().onTrue(testSubsystem.goTo(3));
     driverController.dpadDown().onTrue(testSubsystem.goToTwo());
 
     // write code that goes to three. Maybe swap the other three to the generalized method if you can.

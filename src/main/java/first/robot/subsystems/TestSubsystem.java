@@ -25,6 +25,7 @@ public class TestSubsystem extends SubsystemBase {
     private PositionVoltage request = new PositionVoltage(0.0);
 
     // Task 2: try explaining why this variable is declared here. Comment it on the right.
+    // In java its standard to declare variables before functions in a class, and because it starts at a constant integer it can js be set here instead of needing to be init'd in the constructor
     private double setpointPosition = 0.0;
 
     public TestSubsystem() {
@@ -50,9 +51,9 @@ public class TestSubsystem extends SubsystemBase {
 
         // Task 1: try uncommenting below to see actually set the PIDs.
 
-        // configuration.Slot0.kP = 3.0;
-        // configuration.Slot0.kI = 0.0;
-        // configuration.Slot0.kD = 0.05;
+        configuration.Slot0.kP = 3.0;
+        configuration.Slot0.kI = 0.0;
+        configuration.Slot0.kD = 0.05;
 
         // They are all set to something for now, and play around with it until you are satisfied with the response!
         // You can probably also use these numbers without tuning, however it will be janky.
@@ -63,11 +64,14 @@ public class TestSubsystem extends SubsystemBase {
     }
 
     // Task 3: try explaining what this is doing, and comment it on the right.
+    // This is a setter which lets the caller change the setpoint
     public void setPosition(double setpoint) {
         setpointPosition = setpoint;
     }
 
     // Task 4: What does this do? (Why private? answer this if you have time) Comment on right.
+    // private because we dont want the owner to update motor directly (its js not how OOP works, motor is a child of the testsubsystem, but if this was a public function we would have the owner of test subsystem taking ownership of a child class, it would js be a mess)
+    // this tells the rotary encoder to move to a specific position
     private void updateMotor() {
         motor.setControl(request.withPosition(setpointPosition));
     }
@@ -75,6 +79,8 @@ public class TestSubsystem extends SubsystemBase {
 
     // This periodic method is called every loop. Similar to void loop() in arduinos.
     // Task 5: Again, explain why it calls updateMotor. Why only this method? comment on right.
+    // bc we are using OOP, the motor is a child of the testsubsystem, so the testsubsystem must take ownership of it internally, thus the owner of testsubsystem calls setters to control the setpoint, and the periodidc makes sure that setpoint is passed on to the motor
+    // why only this method is cuz there is only one child which has to be updated (the motor) 
     @Override
     public void periodic() {
         updateMotor();
@@ -82,6 +88,7 @@ public class TestSubsystem extends SubsystemBase {
 
     public Command goToZero() {
         // Can you also explain this? This seems fairly self explanatory.
+        // this is a wrapper for the setposition func
         return this.runOnce(() -> { this.setPosition(0.0); });
     }
 
@@ -98,6 +105,13 @@ public class TestSubsystem extends SubsystemBase {
 
     // Hint: maybe start with this line below.
     // public Command goToPoint (double setpoint) {
+    // trick question, u already have public void setPosition(double setpoint) {
+    //     setpointPosition = setpoint;
+    // }, so all the wrappers aren't needed at all. if u rly wanted to wrap setposition in the WPI scheduler and are absolutely opposed to baking the wrapper into setposition, however you could write
+    public Command goTo(double setpoint) {
+        return this.runOnce(() -> { this.setPosition(setpoint); });
+    }
+
 
 
 
@@ -106,4 +120,5 @@ public class TestSubsystem extends SubsystemBase {
     // go to first.robot.RobotContainer and refer to method configureBindings.
     // you can jump by CMD + clicking to the comment above.
     // you will be able to see other button bindings, and follow how they configure bindings.
+    
 }
